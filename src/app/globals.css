@@ -1,0 +1,484 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-primary: #071b34;
+  --color-navy-secondary: #0e2a47;
+  --color-navy-dark: #05111f;
+  --color-gold: #b98a2d;
+  --color-gold-soft: #cda24b;
+  --color-gold-vi: #b98a2d;
+  --color-muted: #a9b4c2;
+  --color-white: #f7f8fa;
+  --color-inner-bg: #fafaf8;
+  --color-inner-surface: #ffffff;
+  --color-inner-text: #05111f;
+  --color-inner-muted: #5a6573;
+  --color-inner-border: #e8e4dc;
+
+  --font-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-ibm-plex), system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .ai-orb-drift-slow,
+    .ai-orb-drift-reverse,
+    .ai-node-pulse {
+      animation: none !important;
+    }
+
+    .gold-radiance-core,
+    .gold-radiance-halo,
+    .gold-stream,
+    .gold-ray,
+    .gold-shimmer-sweep,
+    .gold-svg-flow,
+    .ai-horizon-glow {
+      animation: none !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-navy-dark);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
+    color: var(--color-white);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-panel {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-navy-secondary) 72%, transparent),
+      color-mix(in srgb, var(--color-navy-dark) 88%, transparent)
+    );
+    backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
+  }
+
+  .glass-panel-gold {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-navy-secondary) 68%, transparent),
+      color-mix(in srgb, var(--color-navy-dark) 92%, transparent)
+    );
+    backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 18%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-gold) 6%, transparent),
+      0 24px 48px -24px color-mix(in srgb, var(--color-navy-dark) 80%, transparent);
+  }
+
+  .gold-glow {
+    box-shadow:
+      0 0 80px color-mix(in srgb, var(--color-gold) 12%, transparent),
+      0 0 160px color-mix(in srgb, var(--color-gold) 6%, transparent);
+  }
+
+  .gold-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold),
+      transparent
+    );
+    height: 1px;
+  }
+
+  .section-gradient {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      color-mix(in srgb, var(--color-navy-secondary) 40%, transparent),
+      transparent 70%
+    );
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--color-white) 3%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-white) 3%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
+  }
+
+  /* AI data field — fine dot matrix */
+  .ai-field-grid {
+    background-image: radial-gradient(
+      circle at center,
+      color-mix(in srgb, var(--color-white) 8%, transparent) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 28px 28px;
+    mask-image: radial-gradient(
+      ellipse 90% 70% at 50% 30%,
+      black 10%,
+      transparent 75%
+    );
+  }
+
+  /* Intelligence horizon — subtle gold scan line */
+  .ai-horizon {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-gold) 25%, transparent) 20%,
+      color-mix(in srgb, var(--color-gold) 45%, transparent) 50%,
+      color-mix(in srgb, var(--color-gold) 25%, transparent) 80%,
+      transparent 100%
+    );
+    box-shadow: 0 0 60px color-mix(in srgb, var(--color-gold) 12%, transparent);
+  }
+
+  .ai-vignette {
+    background: radial-gradient(
+      ellipse 85% 75% at 50% 45%,
+      transparent 35%,
+      color-mix(in srgb, var(--color-navy-dark) 55%, transparent) 100%
+    );
+  }
+
+  .ai-node-pulse {
+    animation: ai-node-pulse 6s ease-in-out infinite;
+  }
+
+  .ai-orb-drift-slow {
+    animation: ai-orb-drift 28s ease-in-out infinite;
+  }
+
+  .ai-orb-drift-reverse {
+    animation: ai-orb-drift-reverse 22s ease-in-out infinite;
+  }
+
+  .section-surface-primary {
+    background: color-mix(in srgb, var(--color-navy-primary) 86%, transparent);
+  }
+
+  .section-surface-dark {
+    background: color-mix(in srgb, var(--color-navy-dark) 88%, transparent);
+  }
+
+  /* VI inner pages — light corporate surface */
+  .inner-page-shell {
+    background-color: var(--color-inner-bg);
+    color: var(--color-inner-text);
+  }
+
+  .vi-dot-pattern {
+    background-image: radial-gradient(
+      circle at center,
+      color-mix(in srgb, var(--color-gold) 35%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse 90% 90% at 100% 0%, black 20%, transparent 75%);
+  }
+
+  .inner-page-hero {
+    background: linear-gradient(
+      135deg,
+      var(--color-inner-bg) 0%,
+      color-mix(in srgb, var(--color-inner-surface) 90%, var(--color-gold) 4%) 100%
+    );
+  }
+
+  .inner-gold-label {
+    color: var(--color-gold-vi);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Golden radiance — breathing executive light */
+  .gold-radiance-core {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: min(920px, 90vw);
+    height: min(520px, 55vh);
+    transform: translateX(-50%);
+    background: radial-gradient(
+      ellipse 100% 80% at 50% 40%,
+      color-mix(in srgb, var(--color-gold-soft) 28%, transparent) 0%,
+      color-mix(in srgb, var(--color-gold) 12%, transparent) 35%,
+      transparent 72%
+    );
+    filter: blur(40px);
+    animation: gold-breathe 10s ease-in-out infinite;
+  }
+
+  .gold-radiance-halo {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    width: min(640px, 70vw);
+    height: min(320px, 38vh);
+    transform: translateX(-50%);
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-gold) 18%, transparent) 0%,
+      transparent 68%
+    );
+    filter: blur(28px);
+    animation: gold-breathe-halo 12s ease-in-out infinite 1.5s;
+  }
+
+  .gold-stream {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-gold-soft) 55%, transparent) 45%,
+      color-mix(in srgb, var(--color-white) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-gold-soft) 45%, transparent) 55%,
+      transparent 100%
+    );
+    box-shadow: 0 0 24px color-mix(in srgb, var(--color-gold) 20%, transparent);
+  }
+
+  .gold-stream-1 {
+    top: 28%;
+    left: -20%;
+    width: 140%;
+    animation: gold-stream-flow 18s linear infinite;
+    opacity: 0.5;
+  }
+
+  .gold-stream-2 {
+    top: 34%;
+    left: -30%;
+    width: 160%;
+    animation: gold-stream-flow 22s linear infinite reverse;
+    opacity: 0.35;
+  }
+
+  .gold-stream-3 {
+    top: 22%;
+    left: -15%;
+    width: 130%;
+    animation: gold-stream-flow 26s linear infinite 4s;
+    opacity: 0.25;
+  }
+
+  .gold-ray {
+    position: absolute;
+    width: 140%;
+    height: 2px;
+    left: -20%;
+    transform-origin: center;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-gold) 30%, transparent),
+      transparent
+    );
+    filter: blur(1px);
+  }
+
+  .gold-ray-1 {
+    top: 26%;
+    transform: rotate(-8deg);
+    animation: gold-ray-drift 14s ease-in-out infinite;
+    opacity: 0.4;
+  }
+
+  .gold-ray-2 {
+    top: 32%;
+    transform: rotate(5deg);
+    animation: gold-ray-drift-alt 17s ease-in-out infinite 3s;
+    opacity: 0.28;
+  }
+
+  .gold-shimmer-sweep {
+    position: absolute;
+    inset: -50% -30%;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      color-mix(in srgb, var(--color-gold-soft) 8%, transparent) 48%,
+      color-mix(in srgb, var(--color-white) 6%, transparent) 50%,
+      color-mix(in srgb, var(--color-gold-soft) 6%, transparent) 52%,
+      transparent 58%
+    );
+    animation: gold-shimmer-sweep 20s ease-in-out infinite;
+    opacity: 0.6;
+  }
+
+  .gold-svg-flow {
+    mix-blend-mode: screen;
+    opacity: 0.55;
+  }
+
+  .ai-horizon-glow {
+    animation: gold-horizon-breathe 8s ease-in-out infinite;
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes ai-node-pulse {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes ai-orb-drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(30px, 20px) scale(1.04);
+    }
+    66% {
+      transform: translate(-20px, 35px) scale(0.96);
+    }
+  }
+
+  @keyframes ai-orb-drift-reverse {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(-40px, 25px) scale(1.06);
+    }
+  }
+
+  @keyframes gold-breathe {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: translateX(-50%) scale(0.96);
+    }
+    50% {
+      opacity: 0.85;
+      transform: translateX(-50%) scale(1.04);
+    }
+  }
+
+  @keyframes gold-breathe-halo {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: translateX(-50%) scale(0.98);
+    }
+    50% {
+      opacity: 0.65;
+      transform: translateX(-50%) scale(1.06);
+    }
+  }
+
+  @keyframes gold-stream-flow {
+    0% {
+      transform: translateX(-8%);
+    }
+    100% {
+      transform: translateX(8%);
+    }
+  }
+
+  @keyframes gold-ray-drift {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: rotate(-8deg) translateX(-3%);
+    }
+    50% {
+      opacity: 0.55;
+      transform: rotate(-6deg) translateX(3%);
+    }
+  }
+
+  @keyframes gold-ray-drift-alt {
+    0%,
+    100% {
+      opacity: 0.18;
+      transform: rotate(5deg) translateX(-2%);
+    }
+    50% {
+      opacity: 0.48;
+      transform: rotate(7deg) translateX(2%);
+    }
+  }
+
+  @keyframes gold-shimmer-sweep {
+    0%,
+    100% {
+      transform: translateX(-12%) translateY(-2%) rotate(0deg);
+      opacity: 0.25;
+    }
+    50% {
+      transform: translateX(12%) translateY(2%) rotate(0deg);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes gold-horizon-breathe {
+    0%,
+    100% {
+      opacity: 0.5;
+      box-shadow: 0 0 40px color-mix(in srgb, var(--color-gold) 8%, transparent);
+    }
+    50% {
+      opacity: 1;
+      box-shadow: 0 0 80px color-mix(in srgb, var(--color-gold) 18%, transparent);
+    }
+  }
+}
